@@ -54,6 +54,25 @@ Minimum thickness defaults follow published guidance. Change them in the Crown s
 | PMMA provisional | 1.5 mm | 0.10 mm |
 | Printed crown resin | 1.0 mm | 0.10 mm |
 
+## Tooth library
+
+Every crown starts from an anatomical model of the chosen tooth, built from the standard descriptions of permanent tooth morphology (Wheeler's Dental Anatomy) and then fitted to the case.
+
+| Teeth | Modelled anatomy |
+|---|---|
+| Mandibular first molar | Five cusps: mesiolingual highest, then distolingual, mesiobuccal, distobuccal, distal lowest. Pentagonal outline, occlusal table set lingually, zig-zag central groove, mesiobuccal, distobuccal and lingual grooves, mesial and distal marginal ridges, triangular fossae and pits. |
+| Mandibular second molar | Four nearly equal cusps, rectangular outline, "+" groove pattern. |
+| Maxillary first molar | Rhomboid outline with acute mesiobuccal and distolingual angles, mesiopalatal cusp largest, distopalatal smallest, oblique ridge, distolingual groove, cusp of Carabelli contour. |
+| Maxillary second molar | More rhomboid, small distopalatal cusp, weaker oblique ridge. |
+| Maxillary first premolar | Buccal cusp about 1 mm longer with its tip slightly distal, long central groove, mesial marginal developmental groove. |
+| Maxillary second premolar | Nearly equal cusps, short central groove, supplemental grooves. |
+| Mandibular first premolar | Large buccal cusp near the crown centre, small lingual cusp, transverse ridge, mesial and distal fossae, mesiolingual groove. |
+| Mandibular second premolar | Three-cusp "Y" type with buccal, mesiolingual and distolingual cusps. |
+| Incisors | Incisal edge with a sharp mesioincisal and rounder distoincisal angle, labial convexity with lobe depressions, cingulum, marginal ridges and lingual fossa. |
+| Canines | Cusp tip with a shorter mesial cusp ridge, labial ridge, cingulum, lingual ridge between mesial and distal lingual fossae. |
+
+Across all teeth, the facial height of contour sits in the cervical third. The lingual height of contour sits in the middle third on posteriors and on the cingulum on anteriors. Proximal contacts sit in the incisal third on anteriors and near the junction of the occlusal and middle thirds on posteriors. Developmental grooves are generated where the cusp lobes meet, so they always follow the cusps.
+
 ## How it works
 
 CrownIQ uses geometric analysis of the scan surface rather than a trained neural network.

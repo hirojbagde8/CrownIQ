@@ -178,7 +178,7 @@ def build_arch(upper, prep_tooth=None, low_height=None, grid=None, prep=None):
             fdi = quadrant * 10 + idx + 1
             tz = tip_z(sc)
             if upper:
-                tz = tz - (2.4 if kind == 'inc' else (1.8 if kind == 'can' else 1.75))
+                tz = tz - (2.4 if kind == 'inc' else (1.4 if kind == 'can' else 0.6))
             placed.append(dict(fdi=fdi, md=md, bl=bl, h=hc, kind=kind, c=p, t=tan, n=nrm,
                                s=sc, side=side, tip=tz, cej=tz - sgn_z * hc, s0=acc - md, s1=acc))
             if prep_tooth == fdi:
@@ -398,10 +398,25 @@ def main():
 
     t0 = time.time()
     grid_up = ((-38, 38), (-22, 40), (-4.0, 15.0))
-    Fu, xs, ys, zs, placed_u = build_arch(True, low_height=(low_height,), grid=grid_up)
-    print('upper field', time.time() - t0)
-    v, f = mesh_from_field(Fu, xs, ys, zs, cut_z=13.6, keep_below=True)
+    # the antagonist keeps its own cusp anatomy; it is then lowered until the posterior
+    # teeth just touch (natural point contacts instead of an imprint of the lower arch)
+    Fu, xs_u, ys_u, zs_u, placed_u = build_arch(True, low_height=None, grid=grid_up)
+    ins = Fu < 0
+    has = ins.any(2)
+    zlow_idx = np.argmax(ins, axis=2)
+    up_bottom = np.where(has, zs_u[zlow_idx], 99.0)
+    from scipy.interpolate import RegularGridInterpolator as RGI
+    up_interp = RGI((xs_u, ys_u), up_bottom, bounds_error=False, fill_value=99.0)
+    QX, QY = np.meshgrid(xs, ys, indexing='ij')
+    ub = up_interp(np.stack([QX.ravel(), QY.ravel()], 1)).reshape(QX.shape)
+    # posterior teeth only, excluding the prepared 36 region
+    post = (np.abs(QX) > 14) & (top > -50) & (ub < 50) & ~((QX < -19) & (QX > -29.5) & (QY > -3.5) & (QY < 7.5))
+    gap = (ub - top)[post]
+    shift = -(np.percentile(gap, 0.05) - 0.03)
+    print('upper field', time.time() - t0, 'min posterior gap before %.2f, shifting %.2f' % (gap.min(), shift))
+    v, f = mesh_from_field(Fu, xs_u, ys_u, zs_u, cut_z=13.6, keep_below=True)
     v = taubin(v, f, iters=3)
+    v[:, 2] += shift
     print('upper', len(v), len(f))
     write_ciqm(out / 'upper.ciqm', v, f)
     if stl_dir:

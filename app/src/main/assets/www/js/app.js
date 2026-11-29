@@ -924,8 +924,9 @@
       },
       about() {
         this.modal(`<h2>About CrownIQ</h2>
-          <p class="lede">Version 1.0. Designs single-unit crowns from intraoral scans on your device. Nothing is uploaded.</p>
-          <p class="lede">Margin detection, tooth finding and crown fitting use geometric analysis of the scan surface: curvature, ray casting and distance fields. Crown shapes come from a parametric library of all 32 permanent teeth.</p>
+          <p class="lede">Version 1.1. Designs single-unit crowns from intraoral scans on your device. Nothing is uploaded.</p>
+          <p class="lede">Margin detection, tooth finding and crown fitting use geometric analysis of the scan surface: curvature, ray casting and distance fields.</p>
+          <p class="lede">Crown shapes come from an anatomical library of all permanent teeth built from standard dental anatomy: cusps with triangular ridges, marginal, oblique and transverse ridges, developmental grooves and pits, cingulum and lingual fossae, and the classic heights of contour and contact areas.</p>
           <p class="lede">CrownIQ is a design aid, not a certified medical device. Verify every restoration before clinical use.</p>
           <div class="sheet-actions"><button class="btn primary" data-act="close-modal">Close</button></div>`);
       },

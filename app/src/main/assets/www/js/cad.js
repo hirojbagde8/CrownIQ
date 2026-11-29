@@ -481,8 +481,8 @@
   }
 
   // ================================================================ crown
-  const NT = 144; // around the axis
-  const NV = 62; // margin → occlusal pole (outer)
+  const NT = 176; // around the axis
+  const NV = 112; // margin → occlusal pole (outer)
   const NU = 40; // margin → pole (inner)
 
   class Crown {
@@ -633,7 +633,7 @@
         const T = this.template();
         const gaps = samples.map((s) => s.z - T.occlusal(s.xo, s.yo)).sort((x, y) => x - y);
         const g = gaps[Math.min(2, gaps.length - 1)];
-        this.H = U.clamp(this.H + (g + 0.2) / (P.scaleH || 1), 3.8, 11.5);
+        this.H = U.clamp(this.H + (g + 0.06) / (P.scaleH || 1), 3.8, 11.5);
       }
     }
 
@@ -792,7 +792,7 @@
         this.outer = g.outer; this.F = F;
         let gm = 3, gd = 3;
         const aEff = this.dims.a * sMD;
-        for (let k = 0; k < NT; k += 2)
+        for (let k = 0; k < NT; k++)
           for (let i = Math.floor(NV * 0.12); i < NV - 6; i++) {
             const pt = V.get(g.outer, k * NV + i);
             if (!this.inContactBand(k, i, pt)) continue;
