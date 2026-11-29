@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.hirojbagde8.crowniq'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.hirojbagde8.crowniq"
+        minSdk 21
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv("BUILD_NUMBER") ?: "1")
+        versionName "1.0." + (System.getenv("BUILD_NUMBER") ?: "0")
+    }
+
+    signingConfigs {
+        // A fixed key so each new build installs over the previous one and keeps your cases.
+        // For a store release, set the CROWNIQ_KEYSTORE* secrets (see README) to use your own key.
+        release {
+            def ks = System.getenv("CROWNIQ_KEYSTORE_PATH")
+            storeFile ks ? file(ks) : rootProject.file("keystore/crowniq-debug.keystore")
+            storePassword System.getenv("CROWNIQ_KEYSTORE_PASSWORD") ?: "android"
+            keyAlias System.getenv("CROWNIQ_KEY_ALIAS") ?: "crowniq"
+            keyPassword System.getenv("CROWNIQ_KEY_PASSWORD") ?: "android"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
